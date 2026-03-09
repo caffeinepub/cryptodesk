@@ -57,7 +57,7 @@ function Logo() {
     <Link to="/" className="flex items-center gap-2 group">
       <div className="relative w-8 h-8">
         <img
-          src="/assets/generated/cryptodesk-logo-transparent.dim_80x80.png"
+          src="/assets/generated/cryptodesk-logo-transparent.dim_400x400.png"
           alt="CryptoDesk"
           className="w-8 h-8 object-contain"
         />

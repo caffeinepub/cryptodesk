@@ -102,7 +102,7 @@ export function AuthPage() {
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 mb-2">
             <img
-              src="/assets/generated/cryptodesk-logo-transparent.dim_80x80.png"
+              src="/assets/generated/cryptodesk-logo-transparent.dim_400x400.png"
               alt="CryptoDesk"
               className="w-10 h-10 object-contain"
             />
