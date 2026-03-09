@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ──────────────────────────────────────────────────────────────
+   Font: Sora (display headings) + Geist Mono (numbers/data)
+   ────────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Sora";
+  src: url("/assets/fonts/Sora.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Design Tokens — Deep Navy Fintech Palette
+   ────────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Core palette — always dark (single theme: dark financial terminal) */
+    --background: 0.12 0.018 255;
+    --foreground: 0.96 0.005 240;
+
+    --card: 0.155 0.022 255;
+    --card-foreground: 0.96 0.005 240;
+
+    --popover: 0.18 0.025 255;
+    --popover-foreground: 0.96 0.005 240;
+
+    /* Primary: Electric Amber/Gold */
+    --primary: 0.82 0.18 75;
+    --primary-foreground: 0.10 0.015 255;
+
+    /* Secondary: Muted navy tint */
+    --secondary: 0.20 0.030 255;
+    --secondary-foreground: 0.75 0.010 240;
+
+    --muted: 0.175 0.020 255;
+    --muted-foreground: 0.55 0.012 240;
+
+    --accent: 0.22 0.035 255;
+    --accent-foreground: 0.96 0.005 240;
+
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.25 0.030 255;
+    --input: 0.22 0.025 255;
+    --ring: 0.82 0.18 75;
+
+    /* Semantic trading colors */
+    --gain: 0.72 0.20 155;
+    --loss: 0.62 0.22 25;
+    --gain-muted: 0.20 0.040 155;
+    --loss-muted: 0.20 0.040 25;
+
+    /* Chart colors */
+    --chart-1: 0.82 0.18 75;
+    --chart-2: 0.72 0.20 155;
+    --chart-3: 0.62 0.22 25;
+    --chart-4: 0.70 0.18 240;
+    --chart-5: 0.78 0.15 300;
+
+    /* Sidebar */
+    --sidebar: 0.10 0.015 255;
+    --sidebar-foreground: 0.96 0.005 240;
+    --sidebar-primary: 0.82 0.18 75;
+    --sidebar-primary-foreground: 0.10 0.015 255;
+    --sidebar-accent: 0.18 0.025 255;
+    --sidebar-accent-foreground: 0.96 0.005 240;
+    --sidebar-border: 0.22 0.025 255;
+    --sidebar-ring: 0.82 0.18 75;
+  }
+
+  /* Force dark mode always */
+  html {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Cabinet Grotesk", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Numeric / data values use mono font */
+  .font-mono, .tabular-nums {
+    font-family: "Geist Mono", "Courier New", monospace;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Utility Classes
+   ────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-gain {
+    color: oklch(var(--gain));
+  }
+  .text-loss {
+    color: oklch(var(--loss));
+  }
+  .bg-gain-muted {
+    background-color: oklch(var(--gain-muted));
+  }
+  .bg-loss-muted {
+    background-color: oklch(var(--loss-muted));
+  }
+  .border-gain {
+    border-color: oklch(var(--gain));
+  }
+  .border-loss {
+    border-color: oklch(var(--loss));
+  }
+
+  /* Glowing card effect */
+  .card-glow {
+    box-shadow: 0 0 0 1px oklch(var(--border)), 0 4px 24px oklch(var(--primary) / 0.06);
+  }
+
+  /* Grid background pattern */
+  .grid-bg {
+    background-image:
+      linear-gradient(oklch(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Ticker animation */
+  @keyframes ticker-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .ticker-scroll {
+    animation: ticker-scroll 30s linear infinite;
+  }
+
+  .ticker-scroll:hover {
+    animation-play-state: paused;
+  }
+
+  /* Number highlight glow */
+  .glow-primary {
+    text-shadow: 0 0 20px oklch(var(--primary) / 0.5);
+  }
+
+  /* Stat card shimmer border */
+  .stat-card {
+    position: relative;
+    background: oklch(var(--card));
+    border: 1px solid oklch(var(--border));
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      oklch(var(--primary) / 0.3),
+      transparent 50%,
+      oklch(var(--primary) / 0.1)
+    );
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
